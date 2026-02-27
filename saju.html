@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1218">
+<meta name="color-scheme" content="dark">
+<title>최수지님 사주 풀이</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1a1218;
+    --cream: #f7f0e8;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a8;
+    --red: #c4454a;
+    --red-dark: #8b2e33;
+    --blue: #3d6b8e;
+    --water: #5b8fa8;
+    --fire: #d4645a;
+    --wood: #5a8a6a;
+    --metal: #9a9aaa;
+    --earth: #b89a6a;
+  }
+
+  html { background: #1a1218 !important; }
+
+  body {
+    background: #1a1218 !important;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    background: #1a1218;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 30px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 600px at 50% 40%, rgba(201, 169, 110, 0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 30% 70%, rgba(196, 69, 74, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 400px 400px at 70% 30%, rgba(61, 107, 142, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-ornament {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-bottom: 40px;
+    animation: fadeIn 1.5s ease-out;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease-out 0.3s both;
+  }
+
+  .hero-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeIn 1s ease-out 0.5s both;
+  }
+
+  .hero-info {
+    font-size: 13px;
+    color: rgba(247, 240, 232, 0.5);
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    animation: fadeIn 1s ease-out 0.7s both;
+  }
+
+  .saju-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    animation: fadeIn 1s ease-out 0.9s both;
+  }
+
+  .saju-col { text-align: center; }
+
+  .saju-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .saju-char {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 36px;
+    font-weight: 700;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .saju-char::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .saju-char.wood { background: linear-gradient(135deg, rgba(90,138,106,0.25), rgba(90,138,106,0.1)); color: #8fcea0; }
+  .saju-char.metal { background: linear-gradient(135deg, rgba(180,180,200,0.25), rgba(180,180,200,0.1)); color: #d0d0e0; }
+  .saju-char.fire { background: linear-gradient(135deg, rgba(212,100,90,0.3), rgba(212,100,90,0.1)); color: #f09088; }
+  .saju-char.water { background: linear-gradient(135deg, rgba(91,143,168,0.25), rgba(91,143,168,0.1)); color: #8ec8e0; }
+  .saju-char.earth { background: linear-gradient(135deg, rgba(184,154,106,0.25), rgba(184,154,106,0.1)); color: #d4c098; }
+
+  .saju-element {
+    font-size: 11px;
+    color: rgba(247, 240, 232, 0.4);
+    letter-spacing: 2px;
+  }
+
+  .hero-ornament-bottom {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-top: 50px;
+    animation: fadeIn 1.5s ease-out 1.2s both;
+  }
+
+  .section {
+    padding: 80px 40px;
+    position: relative;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.4), transparent);
+  }
+
+  .section-number {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    color: var(--cream);
+  }
+
+  .section-body {
+    font-size: 15px;
+    line-height: 2;
+    color: rgba(247, 240, 232, 0.75);
+    font-weight: 300;
+  }
+
+  .section-body p { margin-bottom: 20px; }
+
+  .highlight { color: var(--gold-light); font-weight: 500; }
+  .highlight-red { color: var(--fire); font-weight: 500; }
+  .highlight-blue { color: var(--water); font-weight: 500; }
+
+  .quote-card {
+    background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(201,169,110,0.02));
+    border-left: 2px solid var(--gold);
+    padding: 28px 32px;
+    margin: 32px 0;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-card p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--gold-light);
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .trait-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .trait-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .trait-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .trait-label {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .trait-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(247, 240, 232, 0.5);
+  }
+
+  .spouse-card {
+    background: linear-gradient(135deg, rgba(212,100,90,0.08), rgba(212,100,90,0.02));
+    border: 1px solid rgba(212,100,90,0.15);
+    border-radius: 20px;
+    padding: 40px 32px;
+    margin: 32px 0;
+    text-align: center;
+  }
+
+  .spouse-card .candle { font-size: 40px; margin-bottom: 16px; }
+
+  .spouse-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    color: var(--fire);
+    margin-bottom: 8px;
+  }
+
+  .spouse-card .sub {
+    font-size: 12px;
+    color: rgba(247, 240, 232, 0.4);
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+
+  .spouse-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .spouse-tag {
+    background: rgba(212,100,90,0.12);
+    border: 1px solid rgba(212,100,90,0.2);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: rgba(247, 240, 232, 0.7);
+  }
+
+  .warning-card {
+    background: linear-gradient(135deg, rgba(91,143,168,0.1), rgba(91,143,168,0.02));
+    border: 1px solid rgba(91,143,168,0.15);
+    border-radius: 20px;
+    padding: 40px 32px;
+    margin: 32px 0;
+  }
+
+  .warning-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    color: var(--water);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .warning-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .warning-item:last-child { margin-bottom: 0; }
+
+  .warning-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--water);
+    margin-top: 8px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .warning-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(247, 240, 232, 0.65);
+  }
+
+  .summary-section {
+    padding: 80px 40px;
+    position: relative;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .summary-table tr { border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .summary-table tr:last-child { border-bottom: none; }
+
+  .summary-table td {
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    vertical-align: top;
+  }
+
+  .summary-table td:first-child {
+    font-family: 'Noto Serif KR', serif;
+    font-weight: 600;
+    color: var(--gold);
+    width: 140px;
+    background: rgba(201,169,110,0.04);
+    white-space: nowrap;
+  }
+
+  .summary-table td:last-child { color: rgba(247, 240, 232, 0.75); }
+
+  .footer {
+    text-align: center;
+    padding: 60px 40px 80px;
+  }
+
+  .footer-ornament {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 30px;
+    opacity: 0.3;
+  }
+
+  .footer-quote {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 2;
+    color: var(--gold-light);
+    max-width: 500px;
+    margin: 0 auto 16px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: rgba(247, 240, 232, 0.3);
+    letter-spacing: 3px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .hero-name { font-size: 38px; letter-spacing: 6px; }
+    .saju-char { font-size: 28px; }
+    .section { padding: 60px 24px; }
+    .section-title { font-size: 22px; }
+    .trait-grid { grid-template-columns: 1fr; }
+    .summary-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-ornament"></div>
+    <div class="hero-subtitle">사주명리 · 연애운 · 결혼운</div>
+    <h1 class="hero-name">최수지</h1>
+    <div class="hero-info">乙亥年 · 丁亥月 · 庚戌日 · 乙酉時</div>
+
+    <div class="saju-grid">
+      <div class="saju-col">
+        <div class="saju-label">시주</div>
+        <div class="saju-char wood">乙</div>
+        <div class="saju-element">을 · 목</div>
+        <div class="saju-char metal" style="margin-top:8px">酉</div>
+        <div class="saju-element">유 · 금</div>
+      </div>
+      <div class="saju-col">
+        <div class="saju-label">일주</div>
+        <div class="saju-char metal">庚</div>
+        <div class="saju-element">경 · 금</div>
+        <div class="saju-char earth" style="margin-top:8px">戌</div>
+        <div class="saju-element">술 · 토</div>
+      </div>
+      <div class="saju-col">
+        <div class="saju-label">월주</div>
+        <div class="saju-char fire">丁</div>
+        <div class="saju-element">정 · 화</div>
+        <div class="saju-char water" style="margin-top:8px">亥</div>
+        <div class="saju-element">해 · 수</div>
+      </div>
+      <div class="saju-col">
+        <div class="saju-label">년주</div>
+        <div class="saju-char wood">乙</div>
+        <div class="saju-element">을 · 목</div>
+        <div class="saju-char water" style="margin-top:8px">亥</div>
+        <div class="saju-element">해 · 수</div>
+      </div>
+    </div>
+
+    <div class="hero-ornament-bottom"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-number">壹</div>
+    <h2 class="section-title">경금(庚金)의 여자,<br>당신은 어떤 사람인가</h2>
+    <div class="section-body">
+      <p>경금은 오행 중 금(金), 그중에서도 <span class="highlight">원석, 쇠, 칼, 바위</span> 같은 강한 금속의 기운입니다. 부드러운 금이 아니라 단단하고 날카로운 금속이에요.</p>
+      <p>겉으로는 쿨하고 담백해 보이지만, <span class="highlight">속으로는 정이 굉장히 많습니다.</span> 표현을 잘 안 해서 "좀 차갑다"는 소리를 들을 수 있지만, 한번 마음을 준 사람에게 끝까지 의리를 지키는 타입이에요.</p>
+      <p>자존심이 세고, 불의를 참지 못하며, <span class="highlight">"내가 아쉬운 소리를 하느니 차라리 혼자 있겠다"</span>는 마인드가 강합니다. 연애에서도 이게 그대로 드러나요.</p>
+    </div>
+
+    <div class="trait-grid">
+      <div class="trait-card">
+        <div class="trait-icon">⚔️</div>
+        <div class="trait-label">강한 자존심</div>
+        <div class="trait-desc">먼저 연락하거나 아쉬운 소리를<br>하지 않는 타입</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🤝</div>
+        <div class="trait-label">깊은 의리</div>
+        <div class="trait-desc">한번 마음을 주면<br>끝까지 함께하는 사람</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🧊</div>
+        <div class="trait-label">쿨한 겉모습</div>
+        <div class="trait-desc">담백하고 독립적인<br>인상을 주지만</div>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🔥</div>
+        <div class="trait-label">따뜻한 속마음</div>
+        <div class="trait-desc">안에는 뜨거운 정과<br>사랑이 가득</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-number">貳</div>
+    <h2 class="section-title">배우자 자리 술토(戌土),<br>가을 끝자락의 따뜻한 불씨</h2>
+    <div class="section-body">
+      <p>일지는 사주에서 <span class="highlight">배우자 자리</span>입니다. 수지님의 일지에는 <span class="highlight">술토(戌土)</span>가 앉아있어요.</p>
+      <p>술토는 계절로 치면 10월 말, 낙엽이 지고 겨울을 준비하는 때입니다. 겉으로는 쓸쓸하고 건조하지만, 그 안에 <span class="highlight-red">정화(丁火)라는 따뜻한 불씨</span>를 품고 있어요.</p>
+      <p>이것은 연애에 무심한 척, 결혼에 급하지 않은 척하지만 <span class="highlight">속으로는 따뜻한 가정과 안정적인 사랑을 간절히 원한다</span>는 뜻이에요. 본인도 이 마음을 잘 인정하지 않으려 할 수 있어요.</p>
+    </div>
+
+    <div class="quote-card">
+      <p>술토는 경금을 생해주는 관계(土生金).<br>배우자가 나를 묵묵히 받쳐주고,<br>자존심을 건드리지 않으면서 챙겨주는 사람일 가능성이 높습니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-number">參</div>
+    <h2 class="section-title">정관 정화(丁火),<br>어떤 남자가 올 것인가</h2>
+    <div class="section-body">
+      <p>여자 사주에서 <span class="highlight-red">정관(正官)</span>은 정식 남편, 진지한 인연을 의미합니다. 수지님의 월간에 <span class="highlight-red">정관 정화가 딱 하나</span> 깨끗하게 있어요. 사주학에서 이것은 매우 좋은 구조입니다.</p>
+      <p>바람기 없이 한 사람과 진지하게 이어질 인연이 있으며, 여러 남자 사이에서 흔들리기보다 <span class="highlight">확실한 한 사람</span>이 나타나는 구조예요.</p>
+    </div>
+
+    <div class="spouse-card">
+      <div class="candle">🕯️</div>
+      <h3>정화(丁火)의 남자</h3>
+      <div class="sub">촛불 · 등불 · 난롯불</div>
+      <div class="spouse-traits">
+        <span class="spouse-tag">조용하지만 따뜻한</span>
+        <span class="spouse-tag">성실하고 꾸준한</span>
+        <span class="spouse-tag">안정적인 직업</span>
+        <span class="spouse-tag">일상에서 챙기는 스타일</span>
+        <span class="spouse-tag">말은 적지만 속이 깊은</span>
+        <span class="spouse-tag">편안한 느낌</span>
+      </div>
+    </div>
+
+    <div class="section-body">
+      <p>처음 만났을 때 강렬한 느낌보다는 <span class="highlight">"이 사람 괜찮네… 편하네…"</span> 하면서 서서히 빠지는 인연일 가능성이 높아요. 직장이나 사회생활을 통해 만날 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-number">肆</div>
+    <h2 class="section-title">해수(亥水) 둘,<br>연애를 방해하는 물의 기운</h2>
+    <div class="section-body">
+      <p>사주에서 가장 주의할 점은 <span class="highlight-blue">월지와 년지에 해수(亥水)가 두 개</span> 있다는 것입니다. 오행에서 <span class="highlight-blue">물(水)은 불(火)을 끕니다.</span> 남자를 뜻하는 정화는 하나뿐인데, 물이 두 개나 있어요.</p>
+    </div>
+
+    <div class="warning-card">
+      <h3>水克火 — 수극화의 의미</h3>
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">좋은 인연이 다가와도 <strong style="color:var(--water)">걱정, 불안, 높은 기준</strong> 때문에 밀어낼 수 있습니다</div>
+      </div>
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">"아직 아닌 것 같아" "뭔가 부족해" 하면서 <strong style="color:var(--water)">스스로 인연을 흘려보내는</strong> 패턴</div>
+      </div>
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">생각이 너무 많아지고, 상대의 작은 변화에도 <strong style="color:var(--water)">혼자 시나리오를 짜게</strong> 됩니다</div>
+      </div>
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">인연이 없는 것이 아니라, <strong style="color:var(--water)">인연이 와도 받아들이지 못하는</strong> 구조</div>
+      </div>
+    </div>
+
+    <div class="quote-card">
+      <p>이것이 수지님 연애운에서 가장 중요한 포인트입니다.<br>인연의 부재가 아닌, 마음의 벽이 문제예요.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-number">伍</div>
+    <h2 class="section-title">결혼 후의 삶</h2>
+    <div class="section-body">
+      <p>일지 술토가 일간을 생해주니, <span class="highlight">남편이 나를 존중하고 받쳐주는</span> 결혼생활이 기대됩니다. 정관이 깨끗하게 하나 있으므로 외도나 삼각관계 같은 복잡한 일은 적을 가능성이 높아요.</p>
+      <p>다만 해수가 강해 결혼 후에도 걱정이 많을 수 있습니다. "이 선택이 맞았나?" 하는 생각이 들 수 있지만, 이는 수(水) 기운의 특성이지 실제 문제가 아닐 수 있어요.</p>
+      <p>경금의 자존심과 해수의 과한 생각이 만나면 <span class="highlight">속마음을 표현 안 하고 혼자 삭이는</span> 습관이 생길 수 있으니, 부부 사이에서는 솔직하게 말하는 연습이 필요합니다. 을목 편재가 강하니 <span class="highlight">결혼 후에도 경제활동을 계속하는 것</span>이 정신건강에 좋아요.</p>
+    </div>
+  </section>
+
+  <section class="summary-section">
+    <div class="section-number">總</div>
+    <h2 class="section-title">종합 정리</h2>
+
+    <table class="summary-table">
+      <tr>
+        <td>연애 스타일</td>
+        <td>쿨한 척하지만 속은 따뜻함. 먼저 다가가기 어려워하는 타입</td>
+      </tr>
+      <tr>
+        <td>남편상</td>
+        <td>조용하고 성실한 사람. 화려함보다 안정감 있는 촛불 같은 남자</td>
+      </tr>
+      <tr>
+        <td>결혼운</td>
+        <td>정관이 깨끗하게 하나 — 양호. 인연은 분명히 있음</td>
+      </tr>
+      <tr>
+        <td>가장 큰 변수</td>
+        <td>해수(水)가 강해 본인이 인연을 밀어낼 수 있는 구조</td>
+      </tr>
+      <tr>
+        <td>결혼 시기</td>
+        <td>화(火) 기운이 들어오는 대운·세운에서 인연 활성화</td>
+      </tr>
+      <tr>
+        <td>핵심 조언</td>
+        <td>완벽한 사람을 기다리지 말고, "편한 사람"에게 마음을 여세요</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="footer">
+    <div class="footer-ornament"></div>
+    <p class="footer-quote">"이 사람이랑 있으면 편하다"는<br>느낌이 드는 사람이 나타나면,<br>머리로 분석하지 말고<br>그 편안함을 믿어보세요.<br><br>그 사람이 정관 정화,<br>당신의 인연입니다.</p>
+    <div style="margin-top: 32px; font-size: 24px;">🕯️</div>
+    <div class="footer-sub" style="margin-top: 20px;">庚戌日柱 · 丁火正官 · 사주명리</div>
+  </section>
+
+</div>
+</body>
+</html>
